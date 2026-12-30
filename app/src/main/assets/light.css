@@ -1,0 +1,459 @@
+/* 白天模式 · 苹果官网式排版（壳在系统浅色时注入；黑夜不注入、原样不变）
+   原则：纯白底、无左右灰边；内容居中限宽、左右 20px 边距；8pt 间距网格；
+   控件统一 44px 高；卡片 #f5f5f7 填充、18px 圆角、无描边；细分割线 #e5e5ea。
+   地图与主按钮保持原主题色：标点/随机下一站 = 薄荷绿 #72efd6，点亮足迹 = 金色。 */
+html.earth-light{background:#fff}
+html.earth-light body{
+  background:#fff;color:#1d1d1f;
+  font-family:-apple-system,"SF Pro Text","Helvetica Neue",Roboto,"PingFang SC","Microsoft Yahei",sans-serif;
+  letter-spacing:-.01em;
+  --m:#72efd6;--l:#e5e5ea;
+}
+html.earth-light #stars{display:none}
+
+/* —— 构图：全白、居中限宽、统一边距 —— */
+html.earth-light header,html.earth-light footer{
+  margin:0;padding-left:20px;padding-right:20px;background:#fff;border-color:#e5e5ea;
+}
+html.earth-light main{
+  width:100%;max-width:1120px;margin:0 auto;padding:24px 20px 32px;background:#fff;
+}
+html.earth-light article{max-width:none;width:100%;margin:0 auto;padding:0;background:#fff}
+html.earth-light #globePane{background:#fff}
+html.earth-light .dashboardPane{background:#fff;border:0;box-shadow:none;border-radius:0;padding:0}
+html.earth-light #controlBottom{background:#fff;border-top:1px solid #e5e5ea;margin-top:16px;padding:16px 0 0}
+@media(min-width:768px){
+  html.earth-light .dashboardPane{border:1px solid #e5e5ea;border-radius:18px;padding:24px}
+  html.earth-light #controlBottom{border-top:0;padding:16px 0 0}
+}
+@media(max-width:767px){
+  html.earth-light main{padding:16px 20px 24px}
+  html.earth-light article{margin-top:24px}
+  html.earth-light #videoPane{margin-top:32px;padding-top:24px;border-top:1px solid #e5e5ea}
+}
+
+/* —— 文字层级（SF 风格字重） —— */
+html.earth-light strong{letter-spacing:.02em;color:#1d1d1f;font-weight:600}
+html.earth-light header svg{stroke:#0a8a6d}
+html.earth-light small,html.earth-light .mono{color:#6e6e73}
+html.earth-light h1,html.earth-light #namebox{color:#1d1d1f;font-weight:700;letter-spacing:-.02em}
+html.earth-light h1 span,html.earth-light #namebox span{color:#6e6e73;font-weight:400}
+html.earth-light em{color:#007a63}
+html.earth-light #coord,html.earth-light #network,html.earth-light #population,
+html.earth-light #coverage,html.earth-light #qualityHint,html.earth-light #tip,
+html.earth-light #hint,html.earth-light #status{color:#6e6e73}
+html.earth-light #themeLine,html.earth-light #currentTheme,html.earth-light .groupTitle{color:#007a63}
+
+/* —— 控件：统一高度、圆角、间距 —— */
+html.earth-light button,html.earth-light select{
+  min-height:44px;padding:0 16px;border-radius:980px;
+  background:#f5f5f7;color:#1d1d1f;border:0;box-shadow:none;font-size:15px;
+}
+html.earth-light button:hover,html.earth-light select:hover{background:#e8e8ed;color:#1d1d1f}
+html.earth-light header nav{gap:8px}
+html.earth-light header nav>*{min-height:40px;padding:0 14px;font-size:14px}
+html.earth-light #layoutVisibility{gap:8px}
+html.earth-light #layoutVisibility button{min-height:40px;padding:0 14px;border-radius:980px}
+html.earth-light #layoutVisibility button[aria-pressed=true]{background:rgba(114,239,214,.35);color:#00594a}
+html.earth-light #libraryBtn{color:#b25000;font-weight:600}
+
+/* 地球区：白底、柔和投影，标点保持原主题色 */
+html.earth-light #space{background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.14),0 4px 16px rgba(0,0,0,.08)}
+html.earth-light #space:before{border-color:#d2d2d7}
+html.earth-light #pin{border-color:#72efd6;box-shadow:0 0 0 7px rgba(89,255,219,.32),0 0 0 14px rgba(89,255,219,.16),0 2px 8px rgba(0,0,0,.25)}
+html.earth-light #pin b{background:rgba(255,255,255,.95);border:1px solid #e5e5ea;color:#1d1d1f;box-shadow:0 4px 16px rgba(0,0,0,.10)}
+html.earth-light #aim{border-color:#1d1d1f;box-shadow:0 0 0 4px rgba(255,255,255,.45),inset 0 0 0 12px rgba(255,255,255,.30);background:radial-gradient(circle,#1d1d1f 2px,transparent 3px)}
+html.earth-light #dots i{background:#72efd6;box-shadow:0 0 0 1px rgba(0,60,50,.35)}
+html.earth-light #dots i.done{background:#72efd6}
+html.earth-light #space.lit #dots i.done,html.earth-light #space.lit #pin.done{background:#ffd60a;border-color:#e6a817;box-shadow:0 0 6px 2px rgba(255,214,10,.75),0 0 16px 6px rgba(255,159,10,.35)}
+html.earth-light #space.lit #pin.done b{color:#7a4d00;border-color:#e6a817}
+html.earth-light .lit #dots i.done:after,html.earth-light .lit #pin.done:after{background:#ffcc02}
+
+/* 缩放条：单行胶囊、等高 */
+html.earth-light #zoomBar{
+  margin:16px auto 0;padding:4px;height:48px;align-items:center;
+  background:#f5f5f7;border:0;border-radius:980px;box-shadow:none;
+}
+html.earth-light #zoomBar button{min-width:44px;height:40px;min-height:40px;padding:0 8px;background:none;color:#424245}
+html.earth-light #zoomBar button:hover{background:#fff;color:#1d1d1f}
+html.earth-light #zoomBar #zoomValue{color:#1d1d1f}
+html.earth-light #zoomBar #quality{min-height:40px;height:40px;padding:0 12px;border-radius:980px;background:#fff;color:#007a63;border:0}
+
+/* 全屏 / 点亮足迹 / 转动方式 / 回到目的地：2×2 等宽等高网格 */
+html.earth-light #hint{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  width:min(100%,465px);margin:16px auto 0;text-align:center;
+}
+html.earth-light #hint button,html.earth-light #hint select{
+  width:100%;height:44px;min-height:44px;margin:0;padding:0 8px;
+  border-radius:12px;font-size:14px;text-align:center;text-align-last:center;
+}
+html.earth-light #movie{color:#007a63;font-weight:600}
+html.earth-light #glow[aria-pressed=true]{background:#fff4d6;color:#7a4d00;font-weight:600}
+html.earth-light #status{grid-column:1/-1;margin:8px 0 0;text-align:center;font-size:13px;line-height:1.5}
+
+/* 主按钮：与深色一致的薄荷绿 */
+html.earth-light #go{
+  background:#72efd6;color:#062521;border:0;border-radius:14px;
+  min-height:52px;padding:0 16px;font-weight:600;letter-spacing:.04em;box-shadow:none;
+}
+html.earth-light #go:hover{background:#5fe3c8;color:#062521}
+html.earth-light #go:disabled{background:#e8e8ed;color:#86868b;box-shadow:none}
+html.earth-light #mobileDraw{margin:0 auto 16px}
+
+/* 地点区 */
+html.earth-light #visit{min-height:40px;padding:0 16px;font-size:14px}
+html.earth-light #visit.on,html.earth-light .gold{color:#b25000}
+html.earth-light #visit.on{background:#fff4d6;font-weight:600}
+html.earth-light #knowledgeCard{
+  margin:16px 0 0;padding:20px;background:#f5f5f7;border:0;border-radius:18px;
+}
+html.earth-light #knowledgeCard b{color:#1d1d1f;font-weight:600}
+html.earth-light #knowledgeOpen{min-height:36px;padding:0 14px;background:#fff;color:#0066cc;font-size:13px}
+html.earth-light #knowledgeIntro{color:#424245;line-height:1.65}
+html.earth-light #knowledgeHint{color:#86868b}
+
+/* 探索专题：等宽两列、等高、8px 间距 */
+html.earth-light #discover{margin-top:24px;border-top:1px solid #e5e5ea;padding-top:20px}
+html.earth-light #discover .row{gap:8px}
+html.earth-light #planBtn,html.earth-light #seeAll{
+  min-height:36px;padding:0 8px;background:none;color:#0066cc;font-size:14px;border-radius:980px;
+}
+html.earth-light #planBtn:hover,html.earth-light #seeAll:hover{background:#f5f5f7;color:#0066cc}
+html.earth-light #themes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+html.earth-light #themes button{
+  height:48px;min-height:48px;padding:0 16px;border-radius:14px;
+  background:#f5f5f7;color:#1d1d1f;font-size:15px;text-align:left;
+}
+html.earth-light #themes button:hover{background:#e8e8ed}
+html.earth-light #themes button[aria-pressed=true]{background:#72efd6;color:#062521;font-weight:600}
+html.earth-light #quick{display:flex;gap:8px;margin-top:16px}
+html.earth-light #quick button{
+  flex:1;height:40px;min-height:40px;padding:0 12px;border-radius:980px;
+  background:#f5f5f7;color:#0066cc;font-size:14px;
+}
+html.earth-light #quick button:hover{background:#e8e8ed;color:#0066cc}
+html.earth-light #poolrow{gap:8px;margin:0}
+html.earth-light #collection{min-height:40px}
+
+/* Vlog 区 */
+html.earth-light #videoTop .row{gap:8px}
+html.earth-light #source{min-height:40px;padding:0 14px;font-size:14px}
+html.earth-light #retry{min-height:36px;padding:0 12px;background:none;color:#0066cc;font-size:13px}
+html.earth-light #retry:hover{background:#f5f5f7;color:#0066cc}
+html.earth-light #smartSearchPanel{
+  margin:16px 0;padding:16px 20px;background:#f5f5f7;border:0;border-radius:18px;
+}
+html.earth-light #smartSearchPanel summary{color:#0066cc;font-weight:600}
+html.earth-light #smartSearchPanel[open] summary{background:none}
+html.earth-light #smartPlatform{min-height:40px;background:#fff}
+html.earth-light #smartSearchHint,html.earth-light #smartSearchStatus{color:#6e6e73}
+html.earth-light #smartSearchResults a{
+  padding:12px 16px;border:0;border-radius:12px;background:#fff;color:#1d1d1f;
+}
+html.earth-light #smartSearchResults strong{color:#0066cc}
+html.earth-light #smartSearchResults small{color:#6e6e73}
+html.earth-light a{border-top:1px solid #e5e5ea;color:#1d1d1f;padding:16px 0;gap:16px}
+html.earth-light a:hover{color:#0066cc}
+html.earth-light a p{color:#6e6e73}
+html.earth-light a span{color:#86868b}
+html.earth-light .thumb{background:#f5f5f7;color:#bf4800;border-radius:12px}
+html.earth-light .bthumb{background:linear-gradient(130deg,#e3f0fb,#fde8f1);color:#a13d63}
+html.earth-light #videos .explain{color:#6e6e73}
+html.earth-light #videos .find{color:#0066cc}
+
+/* 页脚：按钮等宽等高 */
+html.earth-light footer{color:#6e6e73;gap:8px}
+html.earth-light footer button{min-width:112px;height:44px;padding:0 16px;font-size:14px}
+@media(max-width:767px){
+  html.earth-light footer{flex-wrap:wrap;height:auto;padding-top:16px;padding-bottom:16px}
+  html.earth-light footer span{width:100%}
+  html.earth-light footer button{flex:1;min-width:0}
+}
+
+/* 弹窗与表单 */
+html.earth-light dialog{
+  background:#fff;color:#1d1d1f;border:0;border-radius:20px;
+  box-shadow:0 24px 70px rgba(0,0,0,.18);padding:24px;
+}
+html.earth-light dialog::backdrop{background:rgba(0,0,0,.32)}
+html.earth-light #mode,html.earth-light #notice,html.earth-light #stats{color:#007a63}
+html.earth-light #library input{
+  background:#f5f5f7;border:0;border-radius:12px;color:#1d1d1f;min-height:44px;padding:0 16px;
+}
+html.earth-light #results .row{border-top:1px solid #e5e5ea}
+html.earth-light #results button:first-child{background:none}
+html.earth-light #results button:first-child:hover{color:#0066cc}
+html.earth-light #saveState{color:#86868b}
+html.earth-light #exportsBox p{color:#424245}
+html.earth-light #pack a{color:#0066cc;border-top:0}
+html.earth-light #sublist{gap:8px}
+html.earth-light #sublist button,html.earth-light #nearList button{
+  min-height:48px;border-radius:14px;background:#f5f5f7;text-align:left;
+}
+html.earth-light #sublist button[aria-pressed=true]{background:#72efd6;color:#062521;font-weight:600}
+html.earth-light #nearby p,html.earth-light #subtopics p,html.earth-light #nearList small{color:#6e6e73}
+html.earth-light #planBox td button{min-height:36px;background:none;color:#0066cc}
+html.earth-light #planBox td,html.earth-light #planBox th{border-bottom:1px solid #e5e5ea}
+html.earth-light #planBox p{color:#6e6e73}
+html.earth-light .layout-splitter::before{background:#d2d2d7}
+html.earth-light .layout-splitter:hover::before,html.earth-light .layout-splitter:focus-visible::before,
+html.earth-light .layout-splitter.active::before{background:#72efd6;box-shadow:none}
+
+/* 全屏影院：白底 */
+html.earth-light body.cinema{background:#fff}
+html.earth-light .cinema main{background:#fff}
+html.earth-light .cinema #space{box-shadow:0 24px 70px rgba(0,0,0,.16)}
+html.earth-light .cinema #cinemaBar{gap:8px}
+html.earth-light .cinema #cinemaBar>*{
+  min-height:44px;color:#1d1d1f;background:rgba(255,255,255,.92);
+  border:1px solid #e5e5ea;border-radius:980px;box-shadow:0 6px 24px rgba(0,0,0,.10);
+}
+
+/* 知识卡 / 国家人文弹窗：白底、卡片浅灰 */
+html.earth-light #knowledgeDialog{padding:0}
+html.earth-light #knowledgeDialog .knowledgeHeader{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px}
+html.earth-light #knowledgeDialog .knowledgeHeader button{min-height:40px}
+html.earth-light #knowledgeScroll{scrollbar-color:#c7c7cc #fff;padding:20px}
+html.earth-light #knowledgeScroll:focus-visible{outline-color:#72efd6}
+html.earth-light #knowledgeDialog p{color:#424245}
+html.earth-light #knowledgeFacts{background:#f5f5f7;border-radius:14px}
+html.earth-light #knowledgeFacts dt,html.earth-light #knowledgeFacts dd{border-bottom:1px solid #e5e5ea;padding:12px 16px}
+html.earth-light #knowledgeFacts dt{color:#6e6e73}
+html.earth-light #knowledgeFacts dd{color:#1d1d1f}
+html.earth-light #encyclopediaSection{background:#f5f5f7;border:0;border-radius:14px;padding:16px}
+html.earth-light #encyclopediaScope{color:#6e6e73}
+html.earth-light #encyclopediaFacts h5{color:#0066cc}
+html.earth-light #knowledgeDialog h4{color:#1d1d1f}
+html.earth-light #knowledgeLinks a{color:#0066cc;border-top:0}
+html.earth-light #knowledgeNote{color:#86868b}
+html.earth-light .country-link{color:#0066cc}
+html.earth-light .country-link:hover{color:#0071e3}
+html.earth-light .country-link:focus-visible{outline-color:#72efd6}
+html.earth-light #countryDialog{padding:0}
+html.earth-light #countryDialog .country-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px}
+html.earth-light #countryTitle{color:#1d1d1f}
+html.earth-light #countrySelectRow{background:#fff;border-bottom:1px solid #e5e5ea;padding:12px 20px}
+html.earth-light #countryPicker{background:#f5f5f7;color:#1d1d1f;border:0;min-height:40px;border-radius:980px}
+html.earth-light #countryMeta{color:#86868b}
+html.earth-light #countryCategories{background:#fff;border-bottom:1px solid #e5e5ea;padding:12px 20px;gap:8px}
+html.earth-light #countryCategories button{background:#f5f5f7;border:0;border-radius:12px;color:#424245;min-height:44px}
+html.earth-light #countryCategories button[aria-selected=true]{background:#72efd6;color:#062521;font-weight:600}
+html.earth-light #countryScroll{scrollbar-color:#c7c7cc #fff;padding:20px}
+html.earth-light #countryQuoteSwitch button{background:#f5f5f7;color:#424245;min-height:40px}
+html.earth-light #countryQuoteSwitch button[aria-pressed="true"]{background:#72efd6;color:#062521;font-weight:600}
+html.earth-light #countrySectionTitle{color:#1d1d1f}
+html.earth-light #countrySectionIntro{color:#6e6e73}
+html.earth-light .country-block{border:0;border-radius:14px;background:#f5f5f7;padding:16px}
+html.earth-light .country-block h4{color:#0066cc}
+html.earth-light .country-block p{color:#1d1d1f}
+html.earth-light .country-quote-block blockquote{color:#1d1d1f;background:#fff;border-left:3px solid #72efd6;border-radius:0 12px 12px 0}
+html.earth-light .country-quote-block .country-quote-original{color:#6e6e73}
+html.earth-light .country-quote-block .country-quote-context{color:#424245}
+html.earth-light .country-citations a{color:#0066cc;border-top:0}
+html.earth-light .country-citations a:hover,html.earth-light .country-citations a:focus-visible{color:#fff;background:#0066cc}
+html.earth-light #countryPagination{background:#fff;border-top:1px solid #e5e5ea;padding:12px 20px}
+html.earth-light #countryPageInfo{color:#424245}
+html.earth-light #countryPageJump{accent-color:#0a8a6d}
+html.earth-light #countryDisclaimer{color:#86868b}
+html.earth-light [style*="ffdbdb"]{color:#d70015!important}
+
+/* 高权重布局兜底：压过原样式 body:not(.cinema) 的移动端规则，保证白边距不被吃掉 */
+html.earth-light body:not(.cinema){background:#fff}
+html.earth-light body:not(.cinema) header{margin:0;padding-left:20px;padding-right:20px;background:#fff}
+html.earth-light body:not(.cinema) footer{margin:0;padding-left:20px;padding-right:20px;background:#fff}
+html.earth-light body:not(.cinema) main{width:100%;max-width:1120px;margin:0 auto;padding:24px 20px 32px;background:#fff}
+html.earth-light body:not(.cinema) article{max-width:none;width:100%;margin:0 auto;padding:0;background:#fff}
+html.earth-light body:not(.cinema) .dashboardPane{background:#fff;border:0;box-shadow:none;padding:0}
+html.earth-light body:not(.cinema) #controlBottom{background:#fff}
+@media(max-width:767px){
+  html.earth-light body:not(.cinema) main{padding:16px 20px 24px}
+  html.earth-light body:not(.cinema) article{margin-top:24px}
+  html.earth-light body:not(.cinema) header{padding-top:12px;padding-bottom:12px}
+  /* 顶栏两行等宽网格：3 个筛选等宽；足迹库 + 两个栏位开关等宽 */
+  html.earth-light body:not(.cinema) header nav{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;
+  }
+  html.earth-light body:not(.cinema) header nav>select{grid-column:span 2;width:100%;min-width:0;padding:0 8px}
+  html.earth-light body:not(.cinema) #libraryBtn{grid-column:span 2;width:100%;min-width:0;padding:0 4px;white-space:nowrap}
+  html.earth-light body:not(.cinema) #layoutVisibility{
+    grid-column:span 4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;
+  }
+  html.earth-light body:not(.cinema) #layoutVisibility button{width:100%;min-width:0;padding:0 4px;white-space:nowrap}
+}
+/* 缩放条定宽、内部等分 */
+html.earth-light #zoomBar{width:min(100%,340px);justify-content:space-between}
+html.earth-light #zoomBar #quality{width:76px;flex:none;text-align:center;text-align-last:center}
+@media(max-width:767px){
+  html.earth-light body:not(.cinema) header nav>*{font-size:13px}
+  html.earth-light body:not(.cinema) header nav>select{padding:0 6px}
+}
+
+/* —— 32.3 白天柔和立体（仅浅色注入；黑夜不注入、零改动）——
+   苹果式层次：纯白页 → 极浅灰卡 → 嵌套白；柔和大半径低透明投影浮起；
+   按钮微浮起、按下沉降；地球高光+底部柔影+薄荷绿大气光晕。 */
+html.earth-light{
+  --shadow-btn:0 1px 2px rgba(16,24,40,.05),0 6px 16px -6px rgba(16,24,40,.14),inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-card:0 1px 2px rgba(16,24,40,.04),0 10px 28px -10px rgba(16,24,40,.12),0 28px 56px -24px rgba(16,24,40,.14),inset 0 1px 0 rgba(255,255,255,.85);
+  --shadow-pop:0 2px 6px rgba(16,24,40,.06),0 18px 44px -12px rgba(16,24,40,.20),inset 0 1px 0 rgba(255,255,255,.9);
+}
+/* 按钮/select：白面浮起 */
+html.earth-light button,html.earth-light select{
+  background:linear-gradient(180deg,#fff,#fbfbfd);color:#1d1d1f;
+  border:1px solid rgba(16,24,40,.05);box-shadow:var(--shadow-btn);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+html.earth-light button:hover,html.earth-light select:hover{
+  background:linear-gradient(180deg,#fff,#f5f5f7);color:#1d1d1f;
+  box-shadow:0 2px 4px rgba(16,24,40,.05),0 10px 22px -8px rgba(16,24,40,.18),inset 0 1px 0 #fff;
+}
+html.earth-light button:active,html.earth-light select:active{
+  transform:translateY(1px) scale(.99);
+  box-shadow:0 1px 2px rgba(16,24,40,.06),0 3px 8px -4px rgba(16,24,40,.14),inset 0 1px 0 rgba(255,255,255,.7);
+}
+/* 无底文字按钮保持无影，避免整页发灰 */
+html.earth-light #planBtn,html.earth-light #seeAll,html.earth-light #retry,
+html.earth-light #planBox td button,html.earth-light #results button:first-child{
+  background:none;border:0;box-shadow:none;
+}
+html.earth-light #planBtn:hover,html.earth-light #seeAll:hover,html.earth-light #retry:hover{
+  background:#f5f5f7;box-shadow:none;transform:none;
+}
+/* 地球：悬浮球体——底部柔影 + 薄荷绿大气光晕 + 顶部高光/底部内阴影 */
+html.earth-light #space{
+  background:#fff;
+  box-shadow:
+    0 42px 64px -28px rgba(8,52,84,.50),
+    0 18px 32px -14px rgba(8,52,84,.32),
+    0 0 0 1px rgba(114,239,214,.55),
+    0 0 36px 2px rgba(114,239,214,.38),
+    0 0 90px 10px rgba(114,239,214,.16);
+}
+html.earth-light #space:before{
+  border:1px solid rgba(114,239,214,.35);
+  box-shadow:0 0 24px rgba(114,239,214,.18);
+}
+html.earth-light #space:after{
+  content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(ellipse 62% 46% at 32% 22%,rgba(255,255,255,.34),rgba(255,255,255,.08) 46%,transparent 68%),
+    radial-gradient(ellipse 90% 60% at 50% 112%,rgba(4,32,54,.30),transparent 58%);
+  box-shadow:
+    inset 0 -28px 44px -18px rgba(4,32,54,.42),
+    inset 0 18px 30px -16px rgba(255,255,255,.55),
+    inset -22px 0 36px -20px rgba(4,32,54,.30),
+    inset 0 0 0 1px rgba(255,255,255,.28);
+}
+html.earth-light #dots{z-index:3}
+html.earth-light .cinema #space{
+  box-shadow:0 48px 80px -30px rgba(8,52,84,.52),0 0 0 1px rgba(114,239,214,.55),0 0 44px 4px rgba(114,239,214,.40),0 0 110px 14px rgba(114,239,214,.18);
+}
+/* 缩放条：浮起胶囊，内钮嵌套白 */
+html.earth-light #zoomBar{
+  background:linear-gradient(180deg,#fbfbfd,#f5f5f7);
+  border:1px solid rgba(16,24,40,.04);box-shadow:var(--shadow-btn);
+}
+html.earth-light #zoomBar button{background:none;border:0;box-shadow:none}
+html.earth-light #zoomBar button:hover{background:#fff;box-shadow:0 2px 8px rgba(16,24,40,.10)}
+html.earth-light #zoomBar #quality{
+  background:linear-gradient(180deg,#fff,#fbfbfd);border:1px solid rgba(16,24,40,.04);box-shadow:var(--shadow-btn);
+}
+/* 主按钮：薄荷绿渐变 + 绿光投影，按下沉降 */
+html.earth-light #go{
+  background:linear-gradient(180deg,#93f6df 0%,#72efd6 52%,#4fe0c2 100%);
+  color:#052a22;border:1px solid rgba(0,105,84,.14);
+  box-shadow:0 2px 4px rgba(0,105,84,.10),0 14px 30px -10px rgba(20,190,160,.55),0 26px 44px -20px rgba(20,190,160,.45),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,105,84,.14);
+}
+html.earth-light #go:hover{
+  background:linear-gradient(180deg,#a2f8e5 0%,#7ff2da 52%,#57e5c7 100%);color:#052a22;
+  box-shadow:0 3px 6px rgba(0,105,84,.10),0 18px 36px -12px rgba(20,190,160,.60),inset 0 1px 0 rgba(255,255,255,.8);
+}
+html.earth-light #go:active{
+  transform:translateY(1px) scale(.995);
+  box-shadow:0 1px 3px rgba(0,105,84,.12),0 7px 16px -8px rgba(20,190,160,.50),inset 0 1px 0 rgba(255,255,255,.6);
+}
+html.earth-light #go:disabled{background:#e8e8ed;color:#86868b;border-color:transparent;box-shadow:none;transform:none}
+/* 卡片层次：极浅灰卡浮起，嵌套元素纯白再浮一层 */
+html.earth-light #knowledgeCard,html.earth-light #smartSearchPanel{
+  background:linear-gradient(180deg,#fbfbfd,#f5f5f7);
+  border:1px solid rgba(16,24,40,.04);box-shadow:var(--shadow-card);
+}
+html.earth-light #knowledgeOpen,html.earth-light #smartPlatform,html.earth-light #smartSearchResults a{
+  background:linear-gradient(180deg,#fff,#fbfbfd);
+  border:1px solid rgba(16,24,40,.04);box-shadow:var(--shadow-btn);
+}
+html.earth-light #themes button,html.earth-light #quick button,
+html.earth-light #sublist button,html.earth-light #nearList button,
+html.earth-light #countryCategories button{
+  background:linear-gradient(180deg,#fff,#fbfbfd);
+  border:1px solid rgba(16,24,40,.05);box-shadow:var(--shadow-btn);
+}
+html.earth-light #themes button:hover,html.earth-light #quick button:hover,
+html.earth-light #sublist button:hover,html.earth-light #nearList button:hover{
+  background:linear-gradient(180deg,#fff,#f5f5f7);
+  box-shadow:0 2px 4px rgba(16,24,40,.05),0 12px 24px -10px rgba(16,24,40,.18),inset 0 1px 0 #fff;
+}
+html.earth-light #themes button[aria-pressed=true],
+html.earth-light #sublist button[aria-pressed=true],
+html.earth-light #countryCategories button[aria-selected=true],
+html.earth-light #countryQuoteSwitch button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#93f6df,#5fe6cb);color:#052a22;
+  border-color:rgba(0,105,84,.14);
+  box-shadow:0 2px 4px rgba(0,105,84,.10),0 12px 26px -10px rgba(20,190,160,.55),inset 0 1px 0 rgba(255,255,255,.75);
+}
+html.earth-light #layoutVisibility button[aria-pressed=true]{
+  background:linear-gradient(180deg,rgba(147,246,223,.85),rgba(95,230,203,.75));color:#00594a;
+  box-shadow:0 2px 4px rgba(0,105,84,.08),0 10px 22px -10px rgba(20,190,160,.50),inset 0 1px 0 rgba(255,255,255,.7);
+}
+html.earth-light #glow[aria-pressed=true],html.earth-light #visit.on{
+  background:linear-gradient(180deg,#fff8e1,#ffedb8);
+  box-shadow:0 2px 4px rgba(122,77,0,.08),0 12px 26px -10px rgba(230,168,23,.50),inset 0 1px 0 #fff;
+}
+/* Vlog 缩略图与条目：轻浮起 */
+html.earth-light .thumb{box-shadow:0 4px 14px -4px rgba(16,24,40,.18),inset 0 1px 0 rgba(255,255,255,.7)}
+/* 弹窗/知识卡内块：白弹窗大柔影，内块浅灰卡，引用嵌套白 */
+html.earth-light dialog{box-shadow:0 8px 20px rgba(16,24,40,.08),0 36px 90px -20px rgba(16,24,40,.28)}
+html.earth-light #knowledgeFacts,html.earth-light #encyclopediaSection,
+html.earth-light .country-block{
+  background:linear-gradient(180deg,#fbfbfd,#f5f5f7);
+  border:1px solid rgba(16,24,40,.04);box-shadow:var(--shadow-card);
+}
+html.earth-light .country-quote-block blockquote{
+  background:linear-gradient(180deg,#fff,#fbfbfd);box-shadow:var(--shadow-btn);
+}
+html.earth-light #library input{
+  background:linear-gradient(180deg,#f5f5f7,#fbfbfd);
+  border:1px solid rgba(16,24,40,.05);
+  box-shadow:inset 0 2px 5px rgba(16,24,40,.06);
+}
+html.earth-light .cinema #cinemaBar>*{
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(251,251,253,.94));
+  border:1px solid rgba(16,24,40,.05);box-shadow:var(--shadow-pop);
+}
+@media(min-width:768px){
+  html.earth-light .dashboardPane{
+    background:linear-gradient(180deg,#fff,#fbfbfd);
+    border:1px solid rgba(16,24,40,.04);box-shadow:var(--shadow-card);
+  }
+}
+
+/* —— 32.4 国家人文知识分类按钮（仅白天；深色不注入）——
+   手机端 4 列放不下完整名称、折行参差；改 2 列×4 行等宽网格，
+   单行不折、统一高度/字号/内边距，编号与名称左对齐成列。 */
+@media(max-width:767px){
+  html.earth-light #countryCategories{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;padding:12px 16px;
+  }
+  html.earth-light #countryCategories button{
+    display:flex;align-items:center;justify-content:flex-start;
+    height:48px;min-height:48px;padding:0 16px;
+    font-size:14px;line-height:1.25;letter-spacing:0;
+    text-align:left;white-space:nowrap;overflow:hidden;
+    border-radius:14px;
+  }
+}
+@media(max-width:380px){
+  html.earth-light #countryCategories{padding:12px 12px}
+  html.earth-light #countryCategories button{padding:0 12px;font-size:13px}
+}
